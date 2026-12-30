@@ -1,0 +1,118 @@
+HOW TO EDIT THIS FILE
+Everything on your website comes from this file. Change the words, click "Commit changes", and the site updates in a few minutes.
+Rules:
+  * A line like  == About ==  starts a section. Keep those lines as they are.
+  * A line starting with "- " starts a new item (a job, a project, a hobby...).
+  * In a title line, " | " separates parts, e.g.  - 2025 | Job title | Place
+  * Lines under an item are its description.
+  * Lines like  Label: value  are a label and its value.
+  * Leave a section empty (or delete its lines) to hide it from the site.
+  * Write your email with " at " instead of "@", e.g.  name at example.com  (this hides it from spam robots).
+Nothing above the first == line appears on the site.
+
+== Name ==
+Young Woo Kim
+
+== Tagline ==
+Experimental condensed matter physics, surface magnetism and synchrotron X-ray spectroscopy. Based in Seoul.
+
+== Photo ==
+(Hidden: it only appears when someone clicks the © at the bottom of the page.)
+aside.jpg
+
+== CV ==
+cv.pdf
+
+== About ==
+I am an experimental condensed matter physicist interested in the magnetism of molecules on surfaces. For my M.S. at the Center for Quantum Nanoscience (QNS), Ewha Womans University, I worked out the electronic and magnetic ground state of iron porphyrin (FeTCPP) molecules on Au(111), combining synchrotron X-ray absorption and dichroism measurements with ligand-field multiplet calculations fitted by Bayesian optimization.
+
+I have been a named user on beamtimes at ALBA Synchrotron in Spain and Synchrotron SOLEIL in France, where I handled ultra-high vacuum sample preparation and on-site data reduction.
+
+== At a glance ==
+Based in: Seoul, Republic of Korea
+Field: Experimental condensed matter physics
+Degrees: M.S. Physics; B.S. Physics and B.A. International Studies, Ewha Womans University
+Languages: Korean and English
+
+== Research interests ==
+How magnetic molecules behave on surfaces, and how to read that from X-ray spectra.
+
+- Surface magnetism
+Electronic and magnetic ground states of metal–organic molecules on surfaces, such as FeTCPP on Au(111) and FeDCA on NbSe2, and 3d–4f magnetic coupling in Dy-FeTCPP networks.
+
+- Synchrotron X-ray spectroscopy
+XAS, XMCD and XLD at the Fe L2,3 and Dy M4,5 edges, with sum-rules analysis to extract spin and orbital moments and magnetic anisotropy.
+
+- Multiplet calculations and Bayesian optimization
+Ligand-field multiplet models, fitted to XAS, XMCD and XLD spectra with Bayesian optimization in MATLAB, across crystal-field models of increasing physical realism.
+
+- Neutral atoms
+A current interest: programming arrays of neutral atoms to solve problems, starting with a small emulated demo (see Projects).
+
+== Projects ==
+(Add projects like this. Optional parts after the title: a year, then a link.)
+(- Project title | 2025 | https://link-to-project)
+(One or two lines describing it.)
+
+- Maximum Independent Set on 8 emulated neutral atoms | 2026 | https://github.com/kim-youngwoo99/qoolqit_youngwoo
+A small demo in QoolQit, Pasqal’s Python library for programming neutral atoms. A graph is encoded in the positions of eight atoms, and a slow laser pulse steers them towards the largest set of points with no two joined by a line.
+In a noiseless emulation, over 99% of readouts at a 5.4 µs pulse are a correct answer, checked against brute force. With an assumed noise model this falls to about 71%, with readout errors the largest single cause.
+Emulation only, not run on hardware. Eight atoms is easy for an ordinary computer, so this shows the workflow, not a speed advantage. Built with Claude, an AI assistant.
+
+== Education ==
+- 2023–2026 | M.S. Physics | Ewha Womans University, Center for Quantum Nanoscience (QNS), Seoul
+Thesis: “Analysis of X-Ray Absorption Spectra of Functionalized Iron Porphyrins on Au(111) using Bayesian-Optimization-Assisted Multiplet Calculations.” Advisor: Prof. Fabio Donati. Committee: Prof. Andreas Heinrich, Prof. Aparajita Singha, Prof. Fabio Donati.
+
+- 2017–2023 | B.S. Physics and B.A. International Studies (dual degree) | Ewha Womans University, Seoul
+
+== Research experience ==
+- 2023–2026 | Master’s student | Center for Quantum Nanoscience (QNS), IBS / Ewha Womans University
+Determined the electronic and magnetic ground state of FeTCPP on Au(111). Developed a ligand-field multiplet analysis coupled to Bayesian optimization (MATLAB) that fits XAS, XMCD and XLD spectra. Performed sum-rules analysis of XMCD data to extract spin and orbital moments and quantify magnetic anisotropy.
+
+- 2025 | Visiting researcher | ALBA Synchrotron, BOREAS beamline, Cerdanyola del Vallès, Spain (Feb–Mar)
+Named user on a two-week beamtime on FeTCPP and Dy-FeTCPP networks on Au(111), probing 3d–4f magnetic coupling. Measured XAS, XMCD and XLD at the Fe L2,3 and Dy M4,5 edges; UHV sample preparation and on-site data reduction.
+
+- 2024 | Visiting researcher | ALBA Synchrotron, BOREAS beamline, Cerdanyola del Vallès, Spain (Feb–Mar)
+Named user on a two-week beamtime on FeTCPP and Dy-FeTCPP networks on Au(111). XAS, XMCD and XLD at the Fe L2,3 and Dy M4,5 edges; UHV sample preparation and in-situ transfer.
+
+- 2023 | Visiting researcher | Synchrotron SOLEIL, Saint-Aubin, France (Oct–Nov)
+Named user on a two-week beamtime on FeDCA on NbSe2 using X-ray absorption and dichroism; UHV sample preparation and on-site data reduction.
+
+- 2023 | Winter intern | Center for Quantum Nanoscience (QNS), Seoul (Jan–Feb)
+Developed MATLAB routines for automated STM data readout.
+
+- 2020 | Winter intern | Theoretical Astrophysics Laboratory, Seoul (Jan–Feb)
+Translated research papers on gravitational waves; built animated simulations of Kepler’s laws in Python.
+
+- 2019 | Summer intern | Center for Quantum Nanoscience (QNS), Seoul (Jul–Aug)
+Programmed STM tip paths in MATLAB to image the formation of Ag atomic structures.
+
+== Skills ==
+Experimental: XAS, XMCD and XLD, STM, Spin-excitation spectroscopy, UHV sample preparation, Sputtering and annealing, In-situ sample transfer
+Computational: Multiplet calculations, Bayesian optimization, Sum-rules analysis, MATLAB, IGOR Pro, Origin, Python (basic)
+Languages: Korean, English
+
+== Presentations ==
+- 2025 | Poster, STM’25 | International Conference on Scanning Tunneling Microscopy, Ewha Womans University, Seoul, June 23–27, 2025
+Y. W. Kim, M. Kelai, P. Josse, C. Urdaniz, S. Jeon, D. Choi, J. Lee, S. Reale, W. S. Noh, D. Lungerich, L. Spree, L. Colazzo, C. Wolf, P. Gargiani, W. Li, and F. Donati. “Addressing the Magnetism of FeTCPP Metal–Organic Complexes on Au(111) Using X-ray Absorption and Spin Excitation Spectroscopy.”
+
+== Service and outreach ==
+- Jun 2025 | Panel organizer and moderator | Women in Science panel, STM’25, Center for Quantum Nanoscience
+Organized and moderated a panel hosting Prof. Vidya Madhavan, Prof. Katharina Franke, Prof. Sarah Burke, Dr. Maria Longobardi and Prof. Aree Moon.
+
+- Jun 2024 | Student volunteer | Innovation Centre Denmark, Quantum Korea 2024
+Managed the Danish Embassy booth and interpreted Korean–English for a delegation of diplomats, academics and quantum computing startup representatives.
+
+== Hobbies ==
+(Add hobbies like this:)
+(- Hobby name)
+(A line about it.)
+
+- League of Legends
+
+== Contact ==
+Email: youngwoo.hong.kim at gmail.com
+LinkedIn: https://linkedin.com/in/kim-youngwoo
+GitHub: https://github.com/kim-youngwoo99
+Google Scholar:
+ORCID:
