@@ -86,6 +86,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .links a,.links button.mail{color:inherit;background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer;text-align:left;overflow-wrap:anywhere}
 .egg{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:text}
 footer .photo{margin-top:16px}
+.play{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:start}
+.board{display:grid;grid-template-columns:repeat(5,52px);gap:6px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);width:max-content}
+.spin{width:52px;height:52px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0;transition:transform .18s}
+.spin svg{width:26px;height:26px;transition:transform .18s}
+.spin.down{background:var(--ink);color:var(--bg)}
+.spin.down svg{transform:rotate(180deg)}
+.spin:hover{outline:2px solid var(--soft)}
+.spin:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.stats{display:flex;gap:22px;margin:14px 0 4px;font-size:15px;color:var(--soft)}
+.stats b{color:var(--ink);font-variant-numeric:tabular-nums}
+.gbtns{display:flex;flex-wrap:wrap;gap:10px}
+.gbtns .btn{margin-top:0}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--ink)}
+.won{font-weight:600;min-height:1.6em;margin-top:10px}
+@media(prefers-reduced-motion:reduce){.spin,.spin svg{transition:none}}
+@media(max-width:700px){.play{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:400px){.board{grid-template-columns:repeat(5,44px)}.spin{width:44px;height:44px}}
 .hidden{display:none!important}
 .err{padding:40px max(5vw,16px)}
 </style>
@@ -118,6 +135,17 @@ footer .photo{margin-top:16px}
 </div></section>
 
 <section class="band" id="service" data-nav="Service"><div class="wrap"><h2>Service and outreach</h2><ul class="tl" id="svc"></ul></div></section>
+
+<section class="band" id="play" data-nav="Play"><div class="wrap play">
+  <div>
+    <h2>Align the spins</h2>
+    <p>A small puzzle for visitors. Each square is a magnetic spin, pointing up or down. Clicking a spin flips it and its four neighbours. Get every spin pointing up: the ferromagnetic ground state.</p>
+    <div class="stats"><span>Moves <b id="moves">0</b></span><span>Best <b id="best">–</b></span></div>
+    <div class="won" id="won" aria-live="polite"></div>
+    <div class="gbtns"><button class="btn" id="newgame" type="button">New puzzle</button><button class="btn ghost" id="restart" type="button">Start over</button></div>
+  </div>
+  <div class="board" id="board" role="grid" aria-label="Spin lattice, 5 by 5"></div>
+</div></section>
 
 <section class="band research" id="hobbies" data-nav="Hobbies"><div class="wrap"><h2>Outside work</h2><div class="hob" id="hob"></div></div></section>
 
@@ -231,6 +259,51 @@ function render(S) {
   if (!links.length) hide('contact');
 
   $('nav').insertAdjacentHTML('beforeend', [...document.querySelectorAll('section[data-nav]')].filter(s => !s.classList.contains('hidden')).map(s => `<a class="l" href="#${s.id}">${esc(s.dataset.nav)}</a>`).join(''));
+}
+
+
+// Align the spins: no AI, runs entirely in the browser
+{
+const N = 5, board = $('board');
+let grid = [], start = [], moves = 0, best = null;
+try { best = JSON.parse(localStorage.getItem('spinsBest')); } catch (e) {}
+const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 8h-5v10h-4V11H5z" fill="currentColor"/></svg>';
+board.innerHTML = Array.from({length: N*N}, (_, i) => `<button class="spin" type="button" data-i="${i}" role="gridcell">${arrow}</button>`).join('');
+const cells = [...board.children];
+function flip(g, i) {
+  const r = Math.floor(i / N), c = i % N;
+  for (const [dr, dc] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]]) {
+    const rr = r + dr, cc = c + dc;
+    if (rr >= 0 && rr < N && cc >= 0 && cc < N) g[rr*N + cc] ^= 1;
+  }
+}
+function draw() {
+  cells.forEach((b, i) => { b.classList.toggle('down', !!grid[i]); b.setAttribute('aria-label', `Row ${Math.floor(i/N)+1}, column ${i%N+1}: ${grid[i] ? 'down' : 'up'}`); });
+  $('moves').textContent = moves;
+  $('best').textContent = best == null ? '–' : best;
+}
+function newGame() {
+  do { grid = new Array(N*N).fill(0); const k = 5 + Math.floor(Math.random() * 6); for (let j = 0; j < k; j++) flip(grid, Math.floor(Math.random() * N*N)); } while (grid.every(v => !v));
+  start = grid.slice(); moves = 0; $('won').textContent = ''; draw();
+}
+board.addEventListener('click', e => {
+  const b = e.target.closest('.spin'); if (!b || grid.every(v => !v)) return;
+  flip(grid, +b.dataset.i); moves++;
+  if (grid.every(v => !v)) {
+    if (best == null || moves < best) { best = moves; try { localStorage.setItem('spinsBest', JSON.stringify(best)); } catch (e) {} }
+    $('won').textContent = `All spins aligned in ${moves} moves.`;
+  }
+  draw();
+});
+board.addEventListener('keydown', e => {
+  const i = cells.indexOf(document.activeElement); if (i < 0) return;
+  const d = {ArrowRight: 1, ArrowLeft: -1, ArrowDown: N, ArrowUp: -N}[e.key]; if (d == null) return;
+  const j = i + d; if (j < 0 || j >= N*N || (Math.abs(d) === 1 && Math.floor(j/N) !== Math.floor(i/N))) return;
+  e.preventDefault(); cells[j].focus();
+});
+$('newgame').addEventListener('click', newGame);
+$('restart').addEventListener('click', () => { grid = start.slice(); moves = 0; $('won').textContent = ''; draw(); });
+newGame();
 }
 
 fetch('content.txt', {cache: 'no-cache'})
